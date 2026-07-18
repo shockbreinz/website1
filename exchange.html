@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BrainX | Currency Exchange</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ======================================
+           EXCHANGE PAGE STYLES
+        ====================================== */
+
+        .exchange-page {
+            padding: 60px 8% 80px;
+        }
+
+        .exchange-header {
+            text-align: center;
+            padding: 60px 0 40px;
+        }
+
+        .exchange-header h1 {
+            font-size: clamp(40px, 6vw, 70px);
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+
+        .exchange-header h1 span {
+            color: #a3e635;
+        }
+
+        .exchange-header p {
+            color: #888888;
+            font-size: 18px;
+        }
+
+        /* EXCHANGE CARD */
+        .exchange-card {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px;
+            background: #111111;
+            border: 1px solid #222222;
+            border-radius: 16px;
+        }
+
+        .exchange-card .swap-icon {
+            text-align: center;
+            font-size: 32px;
+            color: #a3e635;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: transform 0.3s;
+            user-select: none;
+        }
+
+        .exchange-card .swap-icon:hover {
+            transform: rotate(180deg);
+        }
+
+        .exchange-card label {
+            display: block;
+            color: #bbbbbb;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .exchange-card .currency-input-group {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .exchange-card select {
+            padding: 14px 10px;
+            background: #050505;
+            border: 1px solid #333333;
+            border-radius: 6px;
+            color: white;
+            font-size: 16px;
+            min-width: 160px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .exchange-card select:focus {
+            border-color: #a3e635;
+        }
+
+        .exchange-card select option {
+            background: #111111;
+            color: white;
+            padding: 8px;
+        }
+
+        .exchange-card input {
+            flex: 1;
+            padding: 14px;
+            background: #050505;
+            border: 1px solid #333333;
+            border-radius: 6px;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            outline: none;
+            min-width: 0;
+        }
+
+        .exchange-card input:focus {
+            border-color: #a3e635;
+        }
+
+        .exchange-card input[readonly] {
+            color: #a3e635;
+            cursor: default;
+        }
+
+        .exchange-result {
+            margin-top: 15px;
+            padding: 20px;
+            background: #050505;
+            border: 1px solid #333333;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #a3e635;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .exchange-result .rate-info {
+            font-size: 14px;
+            font-weight: normal;
+            color: #777777;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .exchange-result .live-badge {
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            color: #22c55e;
+            background: rgba(34, 197, 94, 0.15);
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .exchange-card .primary-button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 16px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            background: #a3e635;
+            color: #050505;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .exchange-card .primary-button:hover {
+            background: #8ecb2e;
+        }
+
+        .exchange-card .primary-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .exchange-error {
+            color: #ff5c5c;
+            text-align: center;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        /* POPULAR CURRENCIES */
+        .popular-currencies {
+            max-width: 700px;
+            margin: 25px auto 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .popular-currency {
+            padding: 8px 18px;
+            background: #0b0b0b;
+            border: 1px solid #333333;
+            border-radius: 20px;
+            color: #bbbbbb;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .popular-currency:hover {
+            border-color: #a3e635;
+            color: #a3e635;
+        }
+
+        /* CHART SECTION */
+        .chart-section {
+            max-width: 900px;
+            margin: 50px auto 0;
+            padding: 30px;
+            background: #111111;
+            border: 1px solid #222222;
+            border-radius: 16px;
+        }
+
+        .chart-section h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .chart-section h2 span {
+            color: #a3e635;
+        }
+
+        .chart-section .tradingview-widget-container {
+            width: 100% !important;
+            height: 450px !important;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        #forex_chart {
+            width: 100% !important;
+            height: 100% !important;
+            min-height: 400px;
+        }
+
+        /* HEATMAP */
+        .heatmap-section {
+            max-width: 900px;
+            margin: 40px auto 0;
+            padding: 30px;
+            background: #111111;
+            border: 1px solid #222222;
+            border-radius: 16px;
+        }
+
+        .heatmap-section h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .heatmap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .heatmap-card {
+            padding: 15px;
+            border: 1px solid #222222;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .heatmap-card:hover {
+            border-color: #a3e635;
+        }
+
+        .heatmap-card strong {
+            display: block;
+            font-size: 14px;
+            color: #bbbbbb;
+        }
+
+        .heatmap-card .rate-change {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .heatmap-card .rate-value {
+            font-size: 13px;
+            color: #777777;
+        }
+
+        .heatmap-positive {
+            background: rgba(163, 230, 53, 0.10);
+            border-color: rgba(163, 230, 53, 0.20);
+        }
+
+        .heatmap-negative {
+            background: rgba(255, 92, 92, 0.10);
+            border-color: rgba(255, 92, 92, 0.20);
+        }
+
+        .text-green {
+            color: #a3e635;
+        }
+
+        .text-red {
+            color: #ff5c5c;
+        }
+
+        /* INFO */
+        .exchange-rates-info {
+            max-width: 900px;
+            margin: 30px auto 0;
+            padding: 20px;
+            background: #0b0b0b;
+            border: 1px solid #222222;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .exchange-rates-info p {
+            color: #777777;
+            font-size: 13px;
+        }
+
+        .exchange-rates-info .last-updated {
+            color: #555555;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .exchange-rates-info .live-status {
+            color: #22c55e;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .exchange-card {
+                padding: 25px;
+            }
+
+            .exchange-card .currency-input-group {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .exchange-card select {
+                width: 100%;
+                min-width: unset;
+            }
+
+            .exchange-card input {
+                width: 100%;
+                font-size: 18px;
+            }
+
+            .exchange-result {
+                font-size: 18px;
+                padding: 15px;
+            }
+
+            .popular-currencies {
+                gap: 6px;
+            }
+
+            .popular-currency {
+                font-size: 12px;
+                padding: 6px 14px;
+            }
+
+            .chart-section {
+                padding: 15px;
+            }
+
+            .chart-section .tradingview-widget-container {
+                height: 300px !important;
+            }
+
+            .heatmap-grid {
+                grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            }
+
+            .heatmap-card {
+                padding: 10px;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            BRAIN<span>X</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="explore.html">Explore</a>
+            <a href="market.html">Market</a>
+            <a href="exchange.html" style="color: #a3e635;">Exchange</a>
+        </nav>
+
+        <div id="profileArea">
+
+            <a href="auth.html" class="nav-button">
+                Get Started
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ===== MAIN CONTENT ===== -->
+
+    <main class="exchange-page">
+
+
+        <!-- HEADER -->
+
+        <section class="exchange-header">
+
+            <p class="eyebrow">
+                CURRENCY EXCHANGE
+            </p>
+
+            <h1>
+                Money <span>Exchange</span>
+            </h1>
+
+            <p>
+                Convert between any currencies with real-time rates.
+            </p>
+
+        </section>
+
+
+        <!-- ===== EXCHANGE CARD ===== -->
+
+        <section class="exchange-card">
+
+            <!-- FROM -->
+            <label for="fromCurrency">From</label>
+
+            <div class="currency-input-group">
+
+                <select id="fromCurrency"></select>
+
+                <input
+                    type="number"
+                    id="fromAmount"
+                    placeholder="0.00"
+                    min="0"
+                    step="0.01"
+                    value="1"
+                >
+
+            </div>
+
+            <!-- SWAP ICON -->
+            <div class="swap-icon" id="swapCurrencies" title="Swap currencies">
+                ⇅
+            </div>
+
+            <!-- TO -->
+            <label for="toCurrency">To</label>
+
+            <div class="currency-input-group">
+
+                <select id="toCurrency"></select>
+
+                <input
+                    type="text"
+                    id="toAmount"
+                    placeholder="0.00"
+                    readonly
+                >
+
+            </div>
+
+            <!-- RESULT -->
+            <div class="exchange-result" id="exchangeResult">
+                💱 Loading real-time rates...
+                <span class="rate-info" id="rateInfo">Fetching live data from API</span>
+                <span class="live-badge">● LIVE</span>
+            </div>
+
+            <!-- CONVERT BUTTON -->
+            <button class="primary-button" id="convertBtn">
+                Convert Now
+            </button>
+
+            <!-- ERROR MESSAGE -->
+            <div class="exchange-error" id="exchangeError"></div>
+
+        </section>
+
+
+        <!-- ===== POPULAR CURRENCIES ===== -->
+
+        <div class="popular-currencies" id="popularCurrencies">
+            <span class="popular-currency" data-currency="USD">🇺🇸 USD</span>
+            <span class="popular-currency" data-currency="EUR">🇪🇺 EUR</span>
+            <span class="popular-currency" data-currency="GBP">🇬🇧 GBP</span>
+            <span class="popular-currency" data-currency="JPY">🇯🇵 JPY</span>
+            <span class="popular-currency" data-currency="SGD">🇸🇬 SGD</span>
+            <span class="popular-currency" data-currency="IDR">🇮🇩 IDR</span>
+            <span class="popular-currency" data-currency="MYR">🇲🇾 MYR</span>
+            <span class="popular-currency" data-currency="AUD">🇦🇺 AUD</span>
+            <span class="popular-currency" data-currency="CNY">🇨🇳 CNY</span>
+            <span class="popular-currency" data-currency="KRW">🇰🇷 KRW</span>
+        </div>
+
+
+        <!-- ===== CHART SECTION ===== -->
+
+        <section class="chart-section">
+
+            <h2>
+                Live Chart: <span id="chartPair">USD / IDR</span>
+            </h2>
+
+            <div class="tradingview-widget-container">
+
+                <div id="forex_chart"></div>
+
+                <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===== HEATMAP SECTION ===== -->
+
+        <section class="heatmap-section">
+
+            <h2>
+                🔥 Market Heatmap <span style="color: #a3e635; font-size: 14px;">(vs USD)</span>
+            </h2>
+
+            <div class="heatmap-grid" id="heatmapContainer">
+
+                <!-- Akan diisi oleh JavaScript -->
+
+            </div>
+
+        </section>
+
+
+        <!-- ===== INFO ===== -->
+
+        <div class="exchange-rates-info">
+
+            <p>
+                💱 Rates are fetched <span class="live-status">● LIVE</span> from real-time API
+                <br>
+                Updated automatically every 30 seconds
+            </p>
+
+            <p class="last-updated" id="lastUpdated">
+                Last updated: Loading...
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- ===== FOOTER ===== -->
+
+    <footer>
+
+        <p>
+            © 2026 BrainX. Educational project.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

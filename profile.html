@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>BRAINX | Profile</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <header class="navbar">
+
+        <a
+            href="index.html"
+            class="logo"
+        >
+
+            BRAIN<span>X</span>
+
+        </a>
+
+
+        <nav>
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="explore.html">
+                Explore
+            </a>
+
+            <a href="market.html">
+                Market
+            </a>
+
+        </nav>
+
+
+        <button
+            id="logoutButton"
+            class="secondary-button"
+        >
+
+            Log Out
+
+        </button>
+
+    </header>
+
+
+    <main class="profile-page">
+
+
+        <!-- =============================== -->
+        <!-- PROFILE HEADER                  -->
+        <!-- =============================== -->
+
+        <section class="profile-header">
+
+            <!-- AVATAR - BISA KLIK UNTUK GANTI -->
+            <div 
+                id="profileAvatarWrapper"
+                class="profile-avatar-wrapper"
+                style="position: relative; cursor: pointer;"
+            >
+
+                <img
+                    id="profileAvatarImage"
+                    src=""
+                    alt="Profile Avatar"
+                    class="large-avatar-img"
+                    style="display: none;"
+                >
+
+                <div
+                    id="profileInitial"
+                    class="large-avatar"
+                >
+
+                    B
+
+                </div>
+
+                <!-- Overlay edit -->
+                <div class="avatar-overlay">
+                    <span>📷</span>
+                    <span style="font-size: 10px; display: block;">Ganti Foto</span>
+                </div>
+
+                <!-- Input file tersembunyi -->
+                <input
+                    type="file"
+                    id="avatarInput"
+                    accept="image/*"
+                    style="display: none;"
+                >
+
+            </div>
+
+
+            <div>
+
+                <p class="eyebrow">
+                    PERSONAL ACCOUNT
+                </p>
+
+
+                <h1 id="profileDisplayName">
+                    I'm User Name
+                </h1>
+
+
+                <p>
+                    Manage your BRAINX account and preferences.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =============================== -->
+        <!-- PROFILE LAYOUT                  -->
+        <!-- =============================== -->
+
+        <section class="profile-layout">
+
+
+            <!-- SIDEBAR -->
+
+            <aside class="profile-sidebar">
+
+
+                <button
+                    class="profile-menu active"
+                    data-section="overview"
+                >
+
+                    Overview
+
+                </button>
+
+
+                <button
+                    class="profile-menu"
+                    data-section="account"
+                >
+
+                    Account Settings
+
+                </button>
+
+
+                <button
+                    class="profile-menu"
+                    data-section="security"
+                >
+
+                    Security
+
+                </button>
+
+
+                <button
+                    class="profile-menu"
+                    data-section="preferences"
+                >
+
+                    Preferences
+
+                </button>
+
+
+            </aside>
+
+
+            <!-- =============================== -->
+            <!-- CONTENT AREA                    -->
+            <!-- =============================== -->
+
+            <div class="profile-content">
+
+
+                <!-- ========================= -->
+                <!-- OVERVIEW                  -->
+                <!-- ========================= -->
+
+                <div
+                    id="overview"
+                    class="profile-section"
+                >
+
+                    <h2>
+                        Account Overview
+                    </h2>
+
+
+                    <div class="profile-info-grid">
+
+
+                        <!-- FULL NAME -->
+
+                        <div class="info-card">
+
+                            <span>
+                                Full Name
+                            </span>
+
+
+                            <strong
+                                id="overviewFullName"
+                            >
+
+                                -
+
+                            </strong>
+
+                        </div>
+
+
+                        <!-- OCCUPATION -->
+
+                        <div class="info-card">
+
+                            <span>
+                                Occupation
+                            </span>
+
+
+                            <strong
+                                id="overviewOccupation"
+                            >
+
+                                -
+
+                            </strong>
+
+                        </div>
+
+
+                        <!-- EMAIL + VERIFICATION -->
+
+                        <div class="info-card">
+
+                            <span>
+                                Email
+                            </span>
+
+
+                            <strong
+                                id="overviewEmail"
+                            >
+
+                                -
+
+                            </strong>
+
+
+                            <div
+                                id="emailVerificationStatus"
+                                class="verification-status"
+                            >
+
+                            </div>
+
+                            <!-- Tombol Verify Email -->
+                            <button
+                                id="verifyEmailBtn"
+                                class="verify-btn hidden"
+                            >
+
+                                Verify Email
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- ACCOUNT STATUS -->
+
+                        <div class="info-card">
+
+                            <span>
+                                Account Status
+                            </span>
+
+
+                            <strong
+                                id="accountStatus"
+                                class="status-active"
+                            >
+
+                                Active
+
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- ACCOUNT SETTINGS          -->
+                <!-- ========================= -->
+
+                <div
+                    id="account"
+                    class="profile-section hidden"
+                >
+
+                    <h2>
+                        Account Settings
+                    </h2>
+
+                    <p style="color: #777777; margin-bottom: 25px;">
+                        Edit your personal information below.
+                    </p>
+
+
+                    <!-- FULL NAME -->
+
+                    <div class="editable-setting">
+
+                        <div>
+
+                            <span>
+                                Full Name
+                            </span>
+
+
+                            <strong
+                                id="settingsFullName"
+                            >
+
+                                -
+
+                            </strong>
+
+                        </div>
+
+
+                        <button
+                            class="edit-button"
+                            data-edit="name"
+                        >
+
+                            ✎
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- OCCUPATION -->
+
+                    <div class="editable-setting">
+
+                        <div>
+
+                            <span>
+                                Occupation
+                            </span>
+
+
+                            <strong
+                                id="settingsOccupation"
+                            >
+
+                                -
+
+                            </strong>
+
+                        </div>
+
+
+                        <button
+                            class="edit-button"
+                            data-edit="occupation"
+                        >
+
+                            ✎
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="editable-setting">
+
+                        <div>
+
+                            <span>
+                                Email
+                            </span>
+
+
+                            <strong
+                                id="settingsEmail"
+                            >
+
+                                -
+
+                            </strong>
+
+                        </div>
+
+
+                        <button
+                            class="edit-button"
+                            data-edit="email"
+                        >
+
+                            ✎
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- EDIT FORM -->
+
+                    <div
+                        id="editPanel"
+                        class="edit-panel hidden"
+                    >
+
+                        <h3
+                            id="editTitle"
+                        >
+
+                            Edit Information
+
+                        </h3>
+
+
+                        <form
+                            id="editAccountForm"
+                        >
+
+                            <div
+                                id="nameFields"
+                                class="hidden"
+                            >
+
+                                <label>
+                                    First Name
+                                </label>
+
+
+                                <input
+                                    id="editFirstName"
+                                    type="text"
+                                >
+
+
+                                <label>
+                                    Last Name
+                                </label>
+
+
+                                <input
+                                    id="editLastName"
+                                    type="text"
+                                >
+
+                            </div>
+
+
+                            <div
+                                id="occupationFields"
+                                class="hidden"
+                            >
+
+                                <label>
+                                    Occupation
+                                </label>
+
+
+                                <input
+                                    id="editOccupation"
+                                    type="text"
+                                >
+
+                            </div>
+
+
+                            <div
+                                id="emailFields"
+                                class="hidden"
+                            >
+
+                                <label>
+                                    New Email
+                                </label>
+
+
+                                <input
+                                    id="editEmail"
+                                    type="email"
+                                >
+
+
+                                <p class="small-note">
+
+                                    A verification email would be sent
+                                    in a production system.
+
+                                </p>
+
+                            </div>
+
+
+                            <button
+                                type="submit"
+                                class="primary-button"
+                            >
+
+                                Save Changes
+
+                            </button>
+
+
+                            <button
+                                type="button"
+                                id="cancelEdit"
+                                class="secondary-button"
+                            >
+
+                                Cancel
+
+                            </button>
+
+
+                            <p
+                                id="editMessage"
+                                class="auth-message"
+                            >
+
+                            </p>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- SECURITY                 -->
+                <!-- ========================= -->
+
+                <div
+                    id="security"
+                    class="profile-section hidden"
+                >
+
+                    <h2>
+                        Security
+                    </h2>
+
+
+                    <!-- CHANGE PASSWORD - VIA EMAIL -->
+
+                    <div class="security-setting-card">
+
+                        <h3>
+                            Reset / Change Password
+                        </h3>
+
+
+                        <p>
+                            A password reset link will be sent to your registered email address.
+                        </p>
+
+
+                        <button
+                            id="resetPasswordBtn"
+                            class="primary-button"
+                        >
+
+                            Send Reset Link to Email
+
+                        </button>
+
+
+                        <p
+                            id="passwordResetMessage"
+                            class="auth-message"
+                            style="margin-top: 15px;"
+                        >
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ========================= -->
+                <!-- PREFERENCES              -->
+                <!-- ========================= -->
+
+                <div
+                    id="preferences"
+                    class="profile-section hidden"
+                >
+
+                    <h2>
+                        Preferences
+                    </h2>
+
+
+                    <div class="security-setting-card">
+
+                        <h3>
+                            Recently Viewed / Traded Assets
+                        </h3>
+
+
+                        <p>
+                            Assets you recently viewed or traded on BRAINX.
+                        </p>
+
+
+                        <div
+                            id="recentAssets"
+                            class="recent-assets"
+                        >
+
+                            <!-- Akan diisi oleh JavaScript -->
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
